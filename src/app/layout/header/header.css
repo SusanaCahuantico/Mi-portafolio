@@ -1,0 +1,29 @@
+:host {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  padding: 20px 16px 0;
+}
+nav {
+  display: flex;
+  padding: 5px;
+  border: 1px solid #ffffff2e;
+  border-radius: 99px;
+  background: #0d061680;
+}
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 clamp(14px, 2vw, 24px);
+  border-radius: 99px;
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+}
+nav a:hover {
+  background: #fff;
+  color: var(--color-night);
+}

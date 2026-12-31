@@ -1,0 +1,24 @@
+<ol class="jobs">
+  @for (item of items(); track item.job.company) {
+    <li>
+      <div>
+        <h3>{{ item.job.company }}</h3>
+        <p class="secondary">{{ item.job.role }}</p>
+      </div>
+      <div>
+        <p>{{ item.job.summary }}</p>
+        <p class="secondary">{{ item.job.technologies.join(', ') }}</p>
+      </div>
+      <div>
+        <p>{{ item.period }}</p>
+        <div class="timeline" aria-hidden="true">
+          <span [style.left.%]="item.timeline.left" [style.width.%]="item.timeline.width"></span>
+        </div>
+      </div>
+    </li>
+  } @empty {
+    <li>
+      <p>Ningún empleo con «{{ query() }}».</p>
+    </li>
+  }
+</ol>

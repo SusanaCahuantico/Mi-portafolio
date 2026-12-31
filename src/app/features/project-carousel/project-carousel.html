@@ -1,0 +1,29 @@
+@if (viewModel$ | async; as viewModel) {
+  <div class="stage" aria-hidden="true">
+    <div class="ring" [style.--rotation.deg]="viewModel.angle">
+      @for (panel of viewModel.panels; track $index) {
+        <div
+          class="panel"
+          [style.--panel-angle.deg]="($index * 360) / viewModel.panels.length"
+          [style.--light]="getPanelLight(viewModel.angle, $index, viewModel.panels.length)"
+        >
+          <img [src]="panel.image" alt="" draggable="false" />
+          <img class="reflection" [src]="panel.image" alt="" draggable="false" />
+        </div>
+      }
+    </div>
+  </div>
+}
+<div class="controls">
+  <button type="button" aria-label="Proyecto anterior" (click)="step$.next(-1)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+  </button>
+  @if (frontProject$ | async; as project) {
+    <p>
+      <strong>{{ project.name }}</strong> {{ project.technologies.slice(0, 2).join(' y ') }}
+    </p>
+  }
+  <button type="button" aria-label="Proyecto siguiente" (click)="step$.next(1)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+  </button>
+</div>

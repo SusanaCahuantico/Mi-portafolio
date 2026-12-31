@@ -1,0 +1,81 @@
+@if (viewModel$ | async; as viewModel) {
+  <section class="section-container search">
+    <h2>¿Qué tecnología buscas?</h2>
+    <div>
+      <label for="technology-search">Escribe una y te muestro dónde la usé</label>
+      <input
+        id="technology-search"
+        type="search"
+        placeholder="Angular, React, Tailwind…"
+        autocomplete="off"
+        [formControl]="searchControl"
+      />
+      @if (viewModel.status === 'ready') {
+        <div class="technology-options" role="group" aria-label="Tecnologías principales">
+          @for (technology of viewModel.career.featuredTechnologies; track technology) {
+            <button
+              type="button"
+              class="pill-button"
+              [attr.aria-pressed]="searchControl.value === technology"
+              (click)="toggleTechnology(technology)"
+            >
+              {{ technology }}
+            </button>
+          }
+        </div>
+      }
+    </div>
+    <div class="search-summary" role="status">
+      @switch (viewModel.status) {
+        @case ('loading') {
+          <p>Cargando mi experiencia…</p>
+        }
+        @case ('error') {
+          <p>No se pudo cargar mi experiencia. Revisa tu conexión e inténtalo de nuevo.</p>
+        }
+        @case ('ready') {
+          @let result = viewModel.result;
+          @if (result.jobs.length || result.projects.length) {
+            <p>
+              @if (result.jobs.length) {
+                <strong>{{ formatDuration(result.totalMonths) }}</strong>
+              }
+              {{ pluralize(result.jobs.length, 'empleo') }} y
+              {{ pluralize(result.projects.length, 'proyecto') }}
+              @if (result.query) {
+                con «{{ result.query }}»
+              }
+            </p>
+          } @else {
+            <p>No tengo empleos ni proyectos con «{{ result.query }}».</p>
+          }
+        }
+      }
+    </div>
+    @if (viewModel.status === 'error') {
+      <button type="button" class="pill-button" (click)="retry$.next()">Intentar de nuevo</button>
+    }
+  </section>
+
+  <section class="section-container" id="proyectos">
+    <h2>Proyectos</h2>
+    @if (viewModel.status === 'ready') {
+      <app-project-list
+        [projects]="viewModel.result.projects"
+        [query]="viewModel.result.query"
+        (showAll)="clearSearch()"
+      />
+    }
+  </section>
+
+  <section class="section-container" id="experiencia">
+    <h2>Experiencia</h2>
+    @if (viewModel.status === 'ready') {
+      <app-job-list
+        [jobs]="viewModel.result.jobs"
+        [allJobs]="viewModel.career.jobs"
+        [query]="viewModel.result.query"
+      />
+    }
+  </section>
+}
