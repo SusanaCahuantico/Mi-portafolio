@@ -1,0 +1,36 @@
+<ul class="projects">
+  @for (project of projects(); track project.name) {
+    <li [style.--accent-color]="project.accentColor">
+      <div class="stage" appTilt>
+        <div class="screens">
+          @for (image of project.images; track image) {
+            <img
+              [src]="image"
+              [alt]="describeImage(project)"
+              width="1280"
+              height="800"
+              loading="lazy"
+            />
+          }
+        </div>
+      </div>
+      <div>
+        <h3>{{ project.name }}</h3>
+        <p>{{ project.summary }}</p>
+        <ul class="tags">
+          @for (technology of project.technologies; track technology) {
+            <li>{{ technology }}</li>
+          }
+        </ul>
+        @if (project.codeUrl) {
+          <a class="code-link" [href]="project.codeUrl">Ver el código de {{ project.name }}</a>
+        }
+      </div>
+    </li>
+  } @empty {
+    <li class="empty">
+      <p>Ningún proyecto usa «{{ query() }}».</p>
+      <button type="button" class="pill-button" (click)="showAll.emit()">Ver todos</button>
+    </li>
+  }
+</ul>

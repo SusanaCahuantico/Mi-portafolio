@@ -1,0 +1,109 @@
+.projects {
+  display: grid;
+  gap: clamp(64px, 9vw, 140px);
+}
+.projects > li {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: 28px clamp(28px, 6vw, 90px);
+  align-items: center;
+}
+.projects > li:nth-child(even) {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+}
+.projects > li:nth-child(even) .stage {
+  order: 2;
+}
+.stage {
+  position: relative;
+  perspective: 1300px;
+  padding: 5% 7% 9%;
+}
+.stage::before {
+  content: '';
+  position: absolute;
+  inset: -12%;
+  background: radial-gradient(closest-side, var(--accent-color), transparent);
+  opacity: 0.5;
+}
+.screens {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(4deg + var(--tilt-x, 0deg)))
+    rotateY(calc(var(--base-tilt, -11deg) + var(--tilt-y, 0deg)));
+  transition: transform 0.25s ease-out;
+}
+.projects > li:nth-child(even) .screens {
+  --base-tilt: 11deg;
+}
+.screens img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  outline: 1px solid #ffffff4d;
+  box-shadow: 0 50px 80px -30px #000;
+}
+.screens img:nth-child(2) {
+  position: absolute;
+  width: 48%;
+  right: -7%;
+  bottom: -11%;
+  border-radius: 12px;
+  transform: translateZ(90px);
+}
+.projects h3 {
+  font-size: clamp(30px, 3.8vw, 54px);
+  margin-bottom: 16px;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+}
+.tags li {
+  padding: 5px 13px;
+  font-size: 15px;
+  border-radius: 99px;
+  border: 1px solid color-mix(in srgb, var(--accent-color) 70%, white 10%);
+  background: color-mix(in srgb, var(--accent-color) 18%, transparent);
+}
+.code-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #fff;
+  font-weight: 600;
+}
+.empty button {
+  margin-top: 14px;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stage {
+      animation: zoom-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+@keyframes zoom-in {
+  from {
+    transform: scale(0.82);
+  }
+}
+@media (max-width: 760px) {
+  .projects > li,
+  .projects > li:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .projects > li:nth-child(even) .stage {
+    order: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screens {
+    transition: none;
+  }
+}

@@ -1,0 +1,45 @@
+:host {
+  display: block;
+}
+footer {
+  position: relative;
+  overflow: hidden;
+}
+footer .section-container {
+  position: relative;
+  padding-block: clamp(90px, 14vw, 190px) 40px;
+}
+footer h2 {
+  font-size: clamp(48px, 9.6vw, 140px);
+  margin-bottom: 16px;
+}
+footer a {
+  color: #fff;
+}
+.email {
+  font: 700 clamp(18px, 2.8vw, 34px) var(--font-heading);
+  overflow-wrap: anywhere;
+}
+.closing {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 40px;
+  margin-top: clamp(50px, 8vw, 110px);
+}
+.closing p {
+  display: flex;
+  gap: 26px;
+  margin: 0;
+}
+.closing a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+.education {
+  color: #e8d8f3;
+  font-size: 15px;
+}

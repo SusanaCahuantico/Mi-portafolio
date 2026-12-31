@@ -1,0 +1,151 @@
+{
+  "featuredTechnologies": [
+    "Angular",
+    "RxJS",
+    "TypeScript",
+    "React",
+    "Microfrontends",
+    "Tailwind",
+    "Pruebas unitarias"
+  ],
+  "jobs": [
+    {
+      "company": "Praxis",
+      "role": "Frontend Developer",
+      "startMonth": "2026-01",
+      "endMonth": "2026-12",
+      "summary": "Desarrollo de una plataforma web con microfrontends en Angular 20.",
+      "technologies": [
+        "Angular",
+        "TypeScript",
+        "RxJS",
+        "Microfrontends",
+        "Module Federation"
+      ]
+    },
+    {
+      "company": "Protiviti",
+      "role": "Frontend Developer",
+      "startMonth": "2025-04",
+      "endMonth": "2025-07",
+      "summary": "Plataforma web con Angular 19. Diseñé, prototipé y validé interfaces accesibles.",
+      "technologies": [
+        "Angular",
+        "Tailwind",
+        "Node.js",
+        "Microfrontends"
+      ]
+    },
+    {
+      "company": "Grupo EFE",
+      "role": "Frontend Developer",
+      "startMonth": "2022-04",
+      "endMonth": "2024-10",
+      "summary": "Nueva interfaz del checkout de la tienda web y migración del sitio de Bootstrap 3 a Bootstrap 5.",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Tailwind",
+        "Bootstrap",
+        "Microfrontends",
+        "Azure DevOps"
+      ]
+    },
+    {
+      "company": "Ebiz Latin América",
+      "role": "Frontend Developer",
+      "startMonth": "2020-03",
+      "endMonth": "2022-03",
+      "summary": "Interfaces modulares con Angular y Web Components. Diseño en Figma y maquetación del sitio del colegio La Salle.",
+      "technologies": [
+        "Angular",
+        "TypeScript",
+        "Web Components",
+        "Pruebas unitarias",
+        "TDD",
+        "Figma"
+      ]
+    },
+    {
+      "company": "Fire Advertainment",
+      "role": "Frontend Developer",
+      "startMonth": "2019-11",
+      "endMonth": "2020-02",
+      "summary": "Actualización del sitio corporativo de Alicorp, con mejoras en la velocidad de carga.",
+      "technologies": [
+        "HTML",
+        "CSS"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Vivero",
+      "summary": "Tienda de plantas de demostración, dividida en tres aplicaciones Angular que se cargan por separado.",
+      "technologies": [
+        "Angular",
+        "TypeScript",
+        "RxJS",
+        "Microfrontends",
+        "Native Federation",
+        "Pruebas unitarias"
+      ],
+      "images": [
+        "screens/vivero.webp",
+        "screens/vivero-detail.webp"
+      ],
+      "isScreenshot": true,
+      "accentColor": "#2fbf86",
+      "codeUrl": null
+    },
+    {
+      "name": "Tornado Bus",
+      "summary": "Prueba técnica: búsqueda de viajes, pasajeros y mapa de asientos para comprar pasajes.",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Redux Toolkit",
+        "Tailwind"
+      ],
+      "images": [
+        "screens/tornado.webp"
+      ],
+      "isScreenshot": false,
+      "accentColor": "#ff3d7f",
+      "codeUrl": "https://github.com/SusanaCahuantico/Tornado-bus"
+    },
+    {
+      "name": "Puchini",
+      "summary": "Catálogo de bolsas ecológicas con carrito y pedido por WhatsApp para un emprendimiento.",
+      "technologies": [
+        "JavaScript",
+        "Tailwind",
+        "HTML",
+        "CSS"
+      ],
+      "images": [
+        "screens/puchini.webp",
+        "screens/puchini-product.webp"
+      ],
+      "isScreenshot": true,
+      "accentColor": "#b14dff",
+      "codeUrl": "https://github.com/SusanaCahuantico/puchini-ecobags"
+    },
+    {
+      "name": "Talentos Perú",
+      "summary": "Interfaz de una bolsa de trabajo, con renderizado en el servidor.",
+      "technologies": [
+        "Angular",
+        "TypeScript",
+        "Tailwind",
+        "SSR"
+      ],
+      "images": [
+        "screens/talentos.webp"
+      ],
+      "isScreenshot": false,
+      "accentColor": "#ff8b6b",
+      "codeUrl": "https://github.com/SusanaCahuantico/Talento-Per-"
+    }
+  ]
+}
